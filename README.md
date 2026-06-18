@@ -1,5 +1,7 @@
 # Lava 1.0 (Pre-Alpha) 🌋
 
+![lava_logo](_docs/logo.png)
+
 **Lava** is a lightweight, zero-overhead language layout and productivity preprocessor (transpiler) built on top of **Java**.
 
 It is designed to strip away Java's verbose boilerplate code (like mandatory `public static void main` structures, redundant access modifiers, and rigid class nesting) and replace it with a sleek, composable, and rapid syntax.
@@ -61,3 +63,7 @@ App {
     }
 }
 ```
+
+## 📜 License
+
+This project is licensed under its respective terms - see the [GNU-GENERAL-PUBLIC-LICENSE](LICENSE) file for details.
