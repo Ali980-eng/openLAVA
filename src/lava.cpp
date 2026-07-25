@@ -1,4 +1,4 @@
-#include "lavaInc.hpp"
+#include "lava.hpp"
 
 int main() {
     return 0;

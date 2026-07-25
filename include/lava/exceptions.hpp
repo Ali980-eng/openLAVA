@@ -2,8 +2,8 @@
 #include <string>
 
 #pragma once
-#ifndef LAVA_EXCEPTIONS_HPP
-#define LAVA_EXCEPTIONS_HPP
+#ifndef OPENLDK_LAVA_EXCEPTIONS_HPP
+#define OPENLDK_LAVA_EXCEPTIONS_HPP
 
 namespace lava {
         
@@ -20,4 +20,4 @@ namespace lava {
 
 }
 
-#endif // LAVA_EXCEPTIONS_HPP
+#endif // OPENLDK_LAVA_EXCEPTIONS_HPP
