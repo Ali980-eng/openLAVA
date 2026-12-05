@@ -22,7 +22,7 @@ public class udt {
             private byte fsystem = 0; // Initialize to 0
 
             public BFS_8() {
-                fsystem |= 0xFF;
+                fsystem = 0;
             }
 
             public BFS_8(byte value) {
@@ -178,9 +178,11 @@ public class udt {
 
             public BFS_16() {
                 upper = new BFS_8();
+                lower = new BFS_8();
             }
 
             public BFS_16(BFS_8 lower) {
+                upper = new BFS_8();
                 this.lower = lower;
             }
 

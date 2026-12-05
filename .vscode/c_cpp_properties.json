@@ -10,9 +10,9 @@
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/metaCore/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/openLDK/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/metaCore/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/openLDK/include",
                 "C:/msys64/ucrt64/include"
             ],
 
@@ -33,9 +33,9 @@
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/metaCore/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/ISS/openLDK/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/metaCore/include",
+                "C:/Users/User/OneDrive/Documents/GitHub/openLDK/include",
                 "C:/msys64/ucrt64/include",
                 "C:/msys64/ucrt64/include/c++/15.2.0"
             ],

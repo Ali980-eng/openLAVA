@@ -1,5 +1,6 @@
 #include <unordered_set>
-#include "cfrost/structure.h"
+#include "cformat/structure.h"
+#include "cformat/types.h"
 
 #pragma once
 #ifndef OPENLDK_LAVA_DATA_HPP

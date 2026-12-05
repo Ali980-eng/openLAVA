@@ -202,32 +202,53 @@ public class msl {
                 this.SI = other.SI;
                 this.CS = new HashMap<String, Short>(other.CS);
                 this.DS = new HashMap<String, Byte>(other.DS);
-                this.SS = (Stack<Byte>) other.SS.clone();
+                this.SS = new Stack<Byte>();
+                this.SS.addAll(other.SS);
                 this.ES = new HashMap<String, Byte>(other.ES);
                 this.Flag_Register = new BFS_16(other.Flag_Register);
             }
 
+            public short get(registerCode reg) {
+                if (reg.eq(Ax)) return AX;
+                if (reg.eq(Bx)) return BX;
+                if (reg.eq(Cx)) return CX;
+                if (reg.eq(Dx)) return DX;
+                if (reg.eq(Sp)) return SP;
+                if (reg.eq(Bp)) return BP;
+                if (reg.eq(Di)) return DI;
+                if (reg.eq(Si)) return SI;
+                throw new InvalidParameterException("Unsupported 16-bit register.");
+            }
+
+            public byte getByte(registerCode reg) {
+                if (reg.eq(Ah)) return (byte) ((AX >>> 8) & 0xFF);
+                if (reg.eq(Al)) return (byte) (AX & 0xFF);
+                if (reg.eq(Bh)) return (byte) ((BX >>> 8) & 0xFF);
+                if (reg.eq(Bl)) return (byte) (BX & 0xFF);
+                if (reg.eq(Ch)) return (byte) ((CX >>> 8) & 0xFF);
+                if (reg.eq(Cl)) return (byte) (CX & 0xFF);
+                if (reg.eq(Dh)) return (byte) ((DX >>> 8) & 0xFF);
+                if (reg.eq(Dl)) return (byte) (DX & 0xFF);
+                throw new InvalidParameterException("Unsupported 8-bit register.");
+            }
+
             public void mov(registerCode reg, byte value) {
                 if (reg.eq(Al)) {
-                    this.AX = value;
+                    this.AX = (short) ((this.AX & 0xFF00) | (value & 0xFF));
                 } else if (reg.eq(Ah)) {
-                    this.AX = value;
-                    this.AX <<= 8;
+                    this.AX = (short) ((this.AX & 0x00FF) | ((value & 0xFF) << 8));
                 } else if (reg.eq(Bl)) {
-                    this.BX = value;
+                    this.BX = (short) ((this.BX & 0xFF00) | (value & 0xFF));
                 } else if (reg.eq(Bh)) {
-                    this.BX = value;
-                    this.BX <<= 8;
+                    this.BX = (short) ((this.BX & 0x00FF) | ((value & 0xFF) << 8));
                 } else if (reg.eq(Cl)) {
-                    this.CX = value;
+                    this.CX = (short) ((this.CX & 0xFF00) | (value & 0xFF));
                 } else if (reg.eq(Ch)) {
-                    this.CX = value;
-                    this.CX <<= 8;
+                    this.CX = (short) ((this.CX & 0x00FF) | ((value & 0xFF) << 8));
                 } else if (reg.eq(Dl)) {
-                    this.CX = value;
+                    this.DX = (short) ((this.DX & 0xFF00) | (value & 0xFF));
                 } else if (reg.eq(Dh)) {
-                    this.CX = value;
-                    this.CX <<= 8;
+                    this.DX = (short) ((this.DX & 0x00FF) | ((value & 0xFF) << 8));
                 } else {
                     throw new InvalidParameterException(
                             "the register have to be 16-bit wide.");
@@ -243,6 +264,14 @@ public class msl {
                     this.CX = value;
                 } else if (reg.eq(Dx)) {
                     this.DX = value;
+                } else if (reg.eq(Sp)) {
+                    this.SP = value;
+                } else if (reg.eq(Bp)) {
+                    this.BP = value;
+                } else if (reg.eq(Di)) {
+                    this.DI = value;
+                } else if (reg.eq(Si)) {
+                    this.SI = value;
                 } else {
                     throw new InvalidParameterException(
                             "the register have to be 16-bit wide.");
@@ -278,10 +307,11 @@ public class msl {
             }
 
             public void org(byte value) {
-
+                CS.put("$origin", (short) (value & 0xFF));
             }
 
             public void org(short value) {
+                CS.put("$origin", value);
             }
 
             public void add(registerCode reg, byte value) {
@@ -390,21 +420,43 @@ public class msl {
 
             public void mul(registerCode reg, byte value) {
                 if (reg.eq(Bl)) {
-                    this.BX *= value;
+                    this.BX = (short) (BX * (value & 0xFF));
                 } else if (reg.eq(Cl)) {
-                    this.CX *= value;
+                    this.CX = (short) (CX * (value & 0xFF));
                 } else if (reg.eq(Dl)) {
-                    this.DX *= value;
+                    this.DX = (short) (DX * (value & 0xFF));
                 } else if (reg.eq(Bh)) {
-                    this.BX *= value;
+                    this.BX = (short) (BX * (value & 0xFF));
                 } else if (reg.eq(Ch)) {
-                    this.CX *= value;
+                    this.CX = (short) (CX * (value & 0xFF));
                 } else if (reg.eq(Dh)) {
-                    this.DX *= value;
+                    this.DX = (short) (DX * (value & 0xFF));
+                } else if (reg.eq(Ax)) {
+                    this.AX = (short) (AX * (value & 0xFF));
+                } else if (reg.eq(Bx)) {
+                    this.BX = (short) (BX * (value & 0xFF));
+                } else if (reg.eq(Cx)) {
+                    this.CX = (short) (CX * (value & 0xFF));
+                } else if (reg.eq(Dx)) {
+                    this.DX = (short) (DX * (value & 0xFF));
                 }
             }
 
             public void mul(registerCode reg1, registerCode reg2) {
+                if (!is16BitRegister(reg2)) {
+                    throw new InvalidParameterException("the source register has to be 16-bit wide.");
+                }
+                short right = get(reg2);
+                if (reg1.eq(Ax)) AX = (short) (AX * right);
+                else if (reg1.eq(Bx)) BX = (short) (BX * right);
+                else if (reg1.eq(Cx)) CX = (short) (CX * right);
+                else if (reg1.eq(Dx)) DX = (short) (DX * right);
+                else throw new InvalidParameterException("the destination register has to be 16-bit wide.");
+            }
+
+            private boolean is16BitRegister(registerCode reg) {
+                return reg.eq(Ax) || reg.eq(Bx) || reg.eq(Cx) || reg.eq(Dx)
+                        || reg.eq(Sp) || reg.eq(Bp) || reg.eq(Di) || reg.eq(Si);
             }
 
             public void inc(registerCode reg) {
@@ -596,7 +648,7 @@ public class msl {
 
         public static void setVarVal(char symbol, double value) {
             if (variable_symbol.containsKey(symbol)) {
-                variable_symbol.replace(symbol, null, value);
+                variable_symbol.put(symbol, value);
             } else {
                 throw new IllegalAccessError(
                         "the symbol doesn't exist in the variable " +
@@ -645,11 +697,125 @@ public class msl {
         }
 
         private static class equation_parser {
-            // private TreeMap<String, Double> result = new TreeMap<>();
+            private final String expression;
+            private int position;
 
             public equation_parser() {
-
+                expression = "";
+                position = 0;
             }
+
+            public equation_parser(String expression) {
+                if (expression == null || expression.trim().isEmpty()) {
+                    throw new InvalidParameterException("the equation is empty and cannot be parsed.");
+                }
+                this.expression = expression;
+                position = 0;
+            }
+
+            public double evaluate() {
+                if (expression.isEmpty()) {
+                    throw new InvalidParameterException("the equation is empty and cannot be parsed.");
+                }
+                double result = parseExpression();
+                skipWhitespace();
+                if (position != expression.length()) {
+                    throw new InvalidParameterException("Unexpected character at position " + position + ".");
+                }
+                return result;
+            }
+
+            private double parseExpression() {
+                double result = parseTerm();
+                while (true) {
+                    skipWhitespace();
+                    if (match('+')) result += parseTerm();
+                    else if (match('-')) result -= parseTerm();
+                    else return result;
+                }
+            }
+
+            private double parseTerm() {
+                double result = parseUnary();
+                while (true) {
+                    skipWhitespace();
+                    if (match('*')) result *= parseUnary();
+                    else if (match('/')) {
+                        double divisor = parseUnary();
+                        if (divisor == 0.0) throw new ArithmeticException("Division by zero.");
+                        result /= divisor;
+                    } else if (match('%')) {
+                        double divisor = parseUnary();
+                        if (divisor == 0.0) throw new ArithmeticException("Modulo by zero.");
+                        result %= divisor;
+                    } else return result;
+                }
+            }
+
+            private double parseUnary() {
+                skipWhitespace();
+                if (match('+')) return parseUnary();
+                if (match('-')) return -parseUnary();
+                return parsePower();
+            }
+
+            private double parsePower() {
+                double result = parsePrimary();
+                skipWhitespace();
+                if (match('^')) result = Math.pow(result, parseUnary());
+                return result;
+            }
+
+            private double parsePrimary() {
+                skipWhitespace();
+                if (match('(')) {
+                    double result = parseExpression();
+                    if (!match(')')) throw new InvalidParameterException("Missing closing parenthesis.");
+                    return result;
+                }
+                if (position < expression.length() && Character.isDigit(expression.charAt(position))) {
+                    int start = position;
+                    while (position < expression.length()
+                            && (Character.isDigit(expression.charAt(position))
+                                || expression.charAt(position) == '.')) {
+                        position++;
+                    }
+                    try {
+                        return Double.parseDouble(expression.substring(start, position));
+                    } catch (NumberFormatException e) {
+                        throw new InvalidParameterException("Invalid number.");
+                    }
+                }
+                if (position < expression.length() && Character.isLetter(expression.charAt(position))) {
+                    char symbol = expression.charAt(position++);
+                    if (!variable_symbol.containsKey(symbol)) {
+                        throw new InvalidParameterException("Unknown variable: " + symbol);
+                    }
+                    Double value = variable_symbol.get(symbol);
+                    if (value == null) throw new InvalidParameterException("Variable " + symbol + " has no value.");
+                    return value;
+                }
+                throw new InvalidParameterException("Unexpected character at position " + position + ".");
+            }
+
+            private boolean match(char symbol) {
+                skipWhitespace();
+                if (position < expression.length() && expression.charAt(position) == symbol) {
+                    position++;
+                    return true;
+                }
+                return false;
+            }
+
+            private void skipWhitespace() {
+                while (position < expression.length() && Character.isWhitespace(expression.charAt(position))) {
+                    position++;
+                }
+            }
+        }
+
+        public static double evaluate(String expression) {
+            return new equation_parser(expression).evaluate();
         }
     }
 
@@ -756,34 +922,31 @@ public class msl {
          * Handles missing components (defaults to 0.0).
          */
         private static triple_t<Double> CartesianParser(Map<Character, String> tokens) {
-            triple_t<Double> result = new triple_t<>();
+            triple_t<Double> result = new triple_t<>(0.0, 0.0, 0.0);
 
-            // Parse i component
             try {
                 String iValue = tokens.getOrDefault('i', "0");
                 double iParsed = iValue.isEmpty() || iValue.equals("+") ? 1.0
                         : iValue.equals("-") ? -1.0 : Double.parseDouble(iValue);
-                result.set((double) 1, iParsed);
+                result.set(iParsed, result.get(2), result.get(3));
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("Invalid i component: " + tokens.get('i'), e);
             }
 
-            // Parse j component
             try {
                 String jValue = tokens.getOrDefault('j', "0");
                 double jParsed = jValue.isEmpty() || jValue.equals("+") ? 1.0
                         : jValue.equals("-") ? -1.0 : Double.parseDouble(jValue);
-                result.set((double) 2, jParsed);
+                result.set(result.get(1), jParsed, result.get(3));
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("Invalid j component: " + tokens.get('j'), e);
             }
 
-            // Parse k component
             try {
                 String kValue = tokens.getOrDefault('k', "0");
                 double kParsed = kValue.isEmpty() || kValue.equals("+") ? 1.0
                         : kValue.equals("-") ? -1.0 : Double.parseDouble(kValue);
-                result.set((double) 3, kParsed);
+                result.set(result.get(1), result.get(2), kParsed);
             } catch (NumberFormatException e) {
                 throw new IllegalArgumentException("Invalid k component: " + tokens.get('k'), e);
             }
