@@ -4,15 +4,15 @@
 
         // ─── C (lava) ───────────────────────────────────────────
         {
-            "name": "lava",
+            "name": "openLAVA C",
             "compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
             "cStandard": "c17",
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/metaCore/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/openLDK/include",
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/include/**",
+                "${workspaceFolder}/src",
                 "C:/msys64/ucrt64/include"
             ],
 
@@ -27,15 +27,15 @@
 
         // ─── C++ (lava) ──────────────────────────────────────
         {
-            "name": "lava",
+            "name": "openLAVA C++",
             "compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
             "cppStandard": "c++20",
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/metaCore/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/openLDK/include",
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/include/**",
+                "${workspaceFolder}/src",
                 "C:/msys64/ucrt64/include",
                 "C:/msys64/ucrt64/include/c++/15.2.0"
             ],

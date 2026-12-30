@@ -12,6 +12,14 @@
         "**/*.class":     true
     },
 
+    // Java project layout
+    "java.project.sourcePaths": [
+        "."
+    ],
+    "java.project.outputPath": "outputs/tests",
+    "java.project.encoding": "UTF-8",
+    "java.configuration.updateBuildConfiguration": "automatic",
+
     // Editor settings
     "editor.tabSize": 4,
     "editor.insertSpaces": true

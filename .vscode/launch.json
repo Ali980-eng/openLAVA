@@ -1,19 +1,11 @@
 {
     "version": "0.2.0",
     "configurations": [
-        // ─── Python (build system) ───────────────────────────────
         {
-            "name": "Python: build.py",
-            "type": "python",
+            "name": "Lava Java tests",
+            "type": "java",
             "request": "launch",
-            "program": "${workspaceFolder}/build.py",
-            "console": "integratedTerminal"
-        },
-        {
-            "name": "Python: MetaBuild.py",
-            "type": "python",
-            "request": "launch",
-            "program": "${workspaceFolder}/MetaBuild.py",
+            "mainClass": "tests.LavaTests",
             "console": "integratedTerminal"
         }
     ]

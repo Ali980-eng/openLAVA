@@ -1,13 +1,15 @@
 {
     "version": "2.0.0",
     "tasks": [
-
-        // ─── Build via build.py ──────────────────────────────────
         {
-            "label": "Build: run build.py",
+            "label": "Build and test (Java)",
             "type": "shell",
-            "command": "python",
-            "args": ["build.py"],
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\build.ps1"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -15,22 +17,6 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "presentation": {
-                "reveal": "always",
-                "panel": "shared"
-            }
-        },
-
-        // ─── PowerShell build ────────────────────────────────────
-        {
-            "label": "PowerShell: PowerBuild",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy", "Bypass",
-                "-File", "${workspaceFolder}/PowerBuild.psm1"
-            ],
-            "group": "build",
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"

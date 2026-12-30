@@ -5,10 +5,10 @@
         "ms-vscode.cpptools",
         "ms-vscode.cpptools-extension-pack",
 
-        // Python (for build.py / MetaBuild.py)
-        "ms-python.python",
+        // Java language support, debugging and testing
+        "vscjava.vscode-java-pack",
 
-        // PowerShell (for PowerBuild.psm1)
+        // PowerShell (for build.ps1)
         "ms-vscode.powershell",
 
         // General utilities

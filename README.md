@@ -1,6 +1,6 @@
 # Lava 1.0 (Pre-Alpha) 🌋
 
-![lava_logo](_docs/logo.png)
+![lava_logo](documentation/logo.png)
 
 **Lava** is a lightweight, zero-overhead language layout and productivity preprocessor (transpiler) built on top of **Java**.
 
@@ -63,6 +63,16 @@ App {
     }
 }
 ```
+
+## Build and test
+
+Install JDK 16 or newer, then run the build script from PowerShell:
+
+```powershell
+.\build.ps1
+```
+
+The script compiles the Java library and its tests, runs the in-project test suite, and compiles any Java examples. Test classes are written to `outputs/tests`; example classes are written to `outputs/examples`. The project test suite uses the testing utilities in `lava/lite.java` and requires no external test dependencies.
 
 ## 📜 License
 
